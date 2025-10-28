@@ -1,0 +1,44 @@
+<% content_for :title, "Player" %>
+
+<div data-controller="bridge--audio" class="max-w-md mx-auto mt-8 px-4">
+  <audio
+    data-bridge--audio-target="audio"
+    src="/audios/dearest.mp3"
+    data-title="Dearest"
+    data-artist="José Anchieta"
+    data-artwork="https://www.shutterstock.com/image-photo/retro-golden-microphone-headphones-on-600nw-694098472.jpg"
+    preload="auto">
+  </audio>
+
+  <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-purple-600 to-blue-600 p-6">
+      <h2 class="text-white text-2xl font-bold">Frevo on Rails</h2>
+      <p class="text-purple-100 text-sm mt-1">Audio Player</p>
+    </div>
+
+    <!-- Player Controls -->
+    <div class="p-6">
+      <!-- Track Info -->
+      <div class="mb-6">
+        <h3 class="text-gray-900 text-lg font-semibold" data-bridge--audio-target="trackTitle">Dearest</h3>
+        <p class="text-gray-600 text-sm" data-bridge--audio-target="trackArtist">José Anchieta</p>
+      </div>
+
+      <!-- Play/Pause Button -->
+      <div class="flex items-center justify-center">
+        <button
+          data-bridge--audio-target="playPauseButton"
+          data-action="click->bridge--audio#togglePlayPause"
+          class="w-16 h-16 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center transition-all active:scale-95 shadow-md">
+          <svg data-bridge--audio-target="playIcon" class="w-8 h-8 text-gray-700" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg data-bridge--audio-target="pauseIcon" class="w-8 h-8 text-gray-700 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<%= form_with(model: post, class: "space-y-6") do |form| %>
+  <!-- Erros de validação -->
+  <% if post.errors.any? %>
+    <div id="error_explanation" class="bg-gray-50 border-l-4 border-black px-4 py-4 rounded-lg">
+      <h2 class="font-bold text-black mb-2">
+        <%= pluralize(post.errors.count, "erro") %> <%= post.errors.count == 1 ? 'impediu' : 'impediram' %> que este post fosse salvo:
+      </h2>
+      <ul class="space-y-1 text-sm text-gray-700">
+        <% post.errors.each do |error| %>
+          <li class="flex items-start gap-2">
+            <span class="text-black mt-1">•</span>
+            <span><%= error.full_message %></span>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- Campo Título -->
+  <div class="space-y-2">
+    <%= form.label :title, "Título", class: "block font-semibold text-black text-sm" %>
+    <%= form.text_field :title,
+        placeholder: "Digite o título do post...",
+        class: ["block w-full px-4 py-3 rounded-xl border-2 bg-white text-black placeholder-gray-400 transition-colors focus:outline-none focus:ring-0",
+                post.errors[:title].none? ? "border-gray-200 focus:border-black" : "border-red-400 focus:border-red-600"] %>
+    <% if post.errors[:title].any? %>
+      <p class="text-red-600 text-sm"><%= post.errors[:title].first %></p>
+    <% end %>
+  </div>
+
+  <!-- Campo Corpo -->
+  <div class="space-y-2">
+    <%= form.label :body, "Conteúdo", class: "block font-semibold text-black text-sm" %>
+    <%= form.text_area :body,
+        rows: 8,
+        placeholder: "Escreva o conteúdo do seu post...",
+        class: ["block w-full px-4 py-3 rounded-xl border-2 bg-white text-black placeholder-gray-400 transition-colors focus:outline-none focus:ring-0 resize-none",
+                post.errors[:body].none? ? "border-gray-200 focus:border-black" : "border-red-400 focus:border-red-600"] %>
+    <% if post.errors[:body].any? %>
+      <p class="text-red-600 text-sm"><%= post.errors[:body].first %></p>
+    <% end %>
+  </div>
+
+  <!-- Botão Submit -->
+  <div class="pt-2">
+    <%= form.submit post.persisted? ? "Atualizar Post" : "Criar Post",
+        class: "w-full rounded-xl px-6 py-4 bg-black hover:bg-gray-800 text-white font-semibold cursor-pointer transition-colors shadow-sm" %>
+  </div>
+<% end %>

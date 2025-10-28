@@ -1,0 +1,32 @@
+<% content_for :title, "Novo Post" %>
+
+<div class="min-h-screen bg-white">
+  <!-- Header com botão voltar -->
+  <div class="sticky top-0 bg-white border-b border-gray-200 z-10 <%= "hidden" if hotwire_native_app? %>">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex items-center gap-4">
+        <%= link_to posts_path, class: "flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition-colors" do %>
+          <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        <% end %>
+        <h1 class="font-bold text-lg text-black">Novo Post</h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulário -->
+  <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-8">
+    <%= render "form", post: @post %>
+
+    <!-- Link para voltar -->
+    <div class="mt-6">
+      <%= link_to posts_path, class: "inline-flex items-center gap-2 text-gray-600 hover:text-black transition-colors" do %>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Voltar aos posts
+      <% end %>
+    </div>
+  </div>
+</div>

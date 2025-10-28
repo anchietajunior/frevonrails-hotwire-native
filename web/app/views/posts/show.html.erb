@@ -1,0 +1,74 @@
+<% content_for :title, @post.title %>
+
+<div class="min-h-screen bg-white">
+  <!-- Header com botão voltar -->
+  <div class="sticky top-0 bg-white border-b border-gray-200 z-10 <%= "hidden" if hotwire_native_app? %>">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex items-center gap-4">
+        <%= link_to posts_path, class: "flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition-colors" do %>
+          <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        <% end %>
+        <h1 class="font-bold text-lg text-black flex-1">Post</h1>
+        <%= link_to edit_post_path(@post), class: "flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition-colors" do %>
+          <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificação -->
+  <% if notice.present? %>
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="py-3 px-4 bg-gray-100 text-black rounded-lg" id="notice">
+        <%= notice %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Conteúdo do post estilo blog -->
+  <article class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-8">
+    <!-- Título com ênfase -->
+    <h1 class="font-bold text-4xl md:text-5xl text-black mb-8 leading-tight">
+      <%= @post.title %>
+    </h1>
+
+    <!-- Corpo do post -->
+    <div class="prose prose-lg max-w-none">
+      <p class="text-gray-800 text-lg leading-relaxed whitespace-pre-wrap">
+        <%= @post.body %>
+      </p>
+    </div>
+
+    <!-- Botão voltar aos posts abaixo do título/conteúdo -->
+    <div class="mt-12 pt-8 border-t border-gray-200">
+      <%= link_to posts_path, class: "inline-flex items-center justify-center gap-2 w-full rounded-xl px-6 py-4 bg-gray-900 hover:bg-gray-800 text-white font-medium transition-colors shadow-sm" do %>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Voltar aos Posts
+      <% end %>
+    </div>
+
+    <!-- Ações secundárias -->
+    <div class="mt-4 flex gap-3" data-controller="bridge--menu">
+      <%= link_to "Editar", edit_post_path(@post),  class: "flex-1 text-center rounded-xl px-6 py-3 bg-gray-100 hover:bg-gray-200 text-black font-medium transition-colors", data: {
+        bridge__menu_target: "item",
+        bridge_title: "Editar",
+        bridge_ios_image: "1.circle",
+      } %>
+    <%= link_to "Excluir", post_path(@post), class: "flex-1 rounded-xl px-6 py-3 bg-gray-900 hover:bg-black text-white font-medium cursor-pointer transition-colors", 
+      data: {
+        turbo_method: :replace,
+        bridge__menu_target: "item",
+        bridge_title: "Excluir",
+        bridge_ios_image: "1.circle",
+        turbo_method: :delete,
+        turbo_confirm: "Tem certeza?"
+      } %>
+    </div>
+  </article>
+</div>
